@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <head>
-  <title>124</title>
+  <title>e-Auto Ladestation</title>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <link rel="stylesheet" href="index.css" />
   <link
@@ -23,7 +23,7 @@
         <input type="submit" value="Absenden" required />
 
         <p class="message">Not registered? <a href="#">Create an account</a></p>
-        <!--]  ab hier ist es code [-->
+        
       </form>
     </div>
   </div>
@@ -32,29 +32,23 @@
     <a class="ausloggen" href="/html/default.asp">Log out</a>
   </div>
 
-  <p>Herzlich willkommen ela!</p>
-
+  <pre>
+  Herzlich willkommen ela! hier siehtst
+  du eine Liste von e-Auto Ladestation
+  </pre>
+  <br /><br />
   <ul>
-    <li><a href="#hnachricht">Alexanderplatz</a></li>
-    <li><a href="#standort">Alexa</a></li>
+    <li><a href="#standort">Alexanderplatz</a></li>
     <li><a href="#standort">Potzdammerplatz</a></li>
-    <li><a href="#standort">Potzdammerplatz</a></li>
-    <li><a href="#standort">Potzdammerplatz</a></li>
-    <li><a href="#ausloggen">add</a></li>
+    <li><a href="#standort">Brandenburger Tor</a></li>
+    <li><a href="#standort"> </a></li>
+    <li><a href="#hiznufügen">add</a></li>
   </ul>
 
-  <div
-    id="map"
-    style="
-      position: absolute;
-      top: 620px;
-      right: 8px;
-      width: 920px;
-      height: 450px;
-    "
-  ></div>
+  <div id="map"></div>
 
   <script src="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.js"></script>
+
   <script>
     // Creating map options
     var mapOptions = {
@@ -75,7 +69,12 @@
 
     let marker = new L.Marker([52.5151, 13.387215]);
     marker.addTo(map);
+
+    let marker1 = new L.Marker([52.509652, 13.3737554]);
+    marker1.addTo(map);
+
+    let marker2 = new L.Marker([52.5162778, 13.3755154]);
+    marker2.addTo(map);
   </script>
   <br /><br /><br /><br /><br /><br />
-  <script src="markers.js"></script>
 </body>
