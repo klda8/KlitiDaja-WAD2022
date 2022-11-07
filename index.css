@@ -1,15 +1,18 @@
 
+/*
 header .header{
   background-color: #555;
-  height: 45px;
-}
+  height: 400px;
+}*/
+/*
 header a img{
-  width: 134px;
-margin-top: 4px;
-}
+  width: 1px;
+margin-top: 12px;
+}  */
+
 .login-page {
-  width: 360px;
-  padding: 8% 0 0;
+  width: 500px;
+  padding: 15% 0 0;
   margin: auto;
 }
 .login-page .form .login{
@@ -64,7 +67,7 @@ margin-bottom: 26px;
 .container {
   position: relative;
   z-index: 1;
-  max-width: 300px;
+  max-width: 400px;
   margin: 0 auto;
 }
 
@@ -77,31 +80,35 @@ body {
 }
 
 
+
 .leiste{
 width: 100%;
 overflow: hidden;
-height: 35px;
+height: 40px;
 background-color: rgb(45, 43, 43);
 }
 
 .ausloggen{
-  padding-left: 1100px; width: auto; color: aliceblue
+  padding-left: 1780px; width: auto; color: aliceblue
+}
+
+p {
+  font-size: 2em; /* 14px/16=0.875em */
 }
 
 #map {  
-    position: absolute;
-    top: 620px;
-    right: 8px;
-    width: 920px;
-    height: 450px;
+   
+    top: -670px;
+    left: 450px;
+    width: 1400px;
+    height: 700px;
 }
-
 
 ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    width: 250px;
+    width: 400px;
     background-color: #282626;
     border: 1px solid #555;
   }
@@ -109,7 +116,7 @@ ul {
   li a {
     display: block;
     color: rgb(255, 255, 255);
-    padding: 24.2px 16px;
+    padding: 60px 60px;
     text-decoration: none;
   }
   
