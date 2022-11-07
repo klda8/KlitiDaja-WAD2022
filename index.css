@@ -88,6 +88,14 @@ background-color: rgb(45, 43, 43);
   padding-left: 1100px; width: auto; color: aliceblue
 }
 
+#map {  
+    position: absolute;
+    top: 620px;
+    right: 8px;
+    width: 920px;
+    height: 450px;
+}
+
 
 ul {
     list-style-type: none;
