@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <head>
-  <title>124</title>
+  <title>Ladesäulen E-Autos</title>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <link rel="stylesheet" href="index.css" />
   <link
@@ -20,7 +20,7 @@
       <form action="/survey" method="GET">
         <input type="text" id="username" placeholder="username" required />
         <input type="password" placeholder="password" required />
-        <input type="submit" value="Absenden" required />
+        <input class="button buttonGreen" type="submit" value="Absenden" required />
 
         <p class="message">Not registered? <a href="#">Create an account</a></p>
         <!--]  ab hier ist es code [-->
@@ -78,4 +78,92 @@
   </script>
   <br /><br /><br /><br /><br /><br />
   <script src="markers.js"></script>
+
+
+    <center>
+    <div class="addWindow, form" > 
+         <center><h2>Eingaben über neuen Standort</h2></center>
+         <br/>
+         <label id="name1" class="labelElements"> Name der Ladestation  </label>
+         <br/><br/>
+         <input type="text" id="name" name="name"  placeholder="Name hier eingeben" required>
+         <br/> <br/>
+         <label class="labelElements"> Adresse  </label>
+         <br/><br/>
+         <input type="text" id="stadt" name="stadt" placeholder="Stadt"required>
+         <br/>
+         <input type="text" id="plz" name="plz" placeholder="PLZ" required>
+         <br/>
+         <input type="text" id="straße" name="straße" placeholder="Straße" required>
+         <br/>
+         <input type="text" id="hausnummer" name="hausnummer" placeholder="Hausnummer" required>
+         <br/> <br/>
+         <label class="labelElements"> Anzahl Ladesäulen:  </label>
+         <br/><br/>
+         <input type="number" id="ladesäulen" name="ladesäulen">
+         <br/><br/>
+         <label class="labelElements"> Ladegeschwindigkeit:  </label>
+         <br/> <br/>
+         <select  name="geschwindigkeit" id="geschwindigkeit" class="select , select-form" >
+            <option value="langsam">langsam</option>
+            <option value="normal" selected="selected">normal </option>
+            <option value="schnell">schnell</option>
+            <option value="sehr schnell">sehr schnell</option>
+          </select>
+         <br/> <br/>
+         <label class="labelElements"> Öffnungszeiten  </label>
+         <br/> <br/>
+         <input type="text" id="offenvon" name="offenvon" placeholder="von">
+         <input type="text" id="offenbis" name="offenbis" placeholder="bis">
+         <br/> <br/><br/> <br/>
+         <input class="button buttonGreen" type="submit" value="Save" >
+         <input class="button buttonRed" type="submit" value="Cancel" > 
+        
+        </div>
+    </center>
+    <br/>
+     <center>
+     <div class="editWindow, form"> 
+          <h2>Standort bearbeiten</h2>
+          <br/><br/>
+          <label id="name1" class="labelElements"> Name der Ladestation  </label>
+          <br/><br/>
+          <input type="text" id="name" name="name" value="Mitte Charging Station" required>
+          <br/> <br/>
+          <label class="labelElements"> Neue Adresse  </label>
+          <br/><br/>
+          <input type="text" id="stadt" name="stadt" placeholder="Stadt" value="Berlin"required>
+          <br/>
+          <input type="text" id="plz" name="plz" placeholder="PLZ" value="10115" required>
+          <br/>
+          <input type="text" id="straße" name="straße" placeholder="Straße" value="Chausseestraße" required>
+          <br/>
+          <input type="text" id="hausnummer" name="hausnummer" placeholder="Hausnummer" value="43"required>
+          <br/> <br/>
+          <label class="labelElements"> Anzahl Ladesäulen:  </label>
+          <br/><br/>
+          <input type="number" id="ladesäulen" name="ladesäulen" value="5">
+          <br/><br/>
+          <label class="labelElements"> Ladegeschwindigkeit:  </label>
+          <br/><br/>
+          <select name="geschwindigkeit" id="geschwindigkeit" class="select , select-form">
+             <option value="langsam">langsam</option>
+             <option value="normal" selected="selected">normal </option>
+             <option value="schnell">schnell</option>
+             <option value="sehr schnell">sehr schnell</option>
+           </select>
+          <br/> <br/>
+          <label class="labelElements"> Öffnungszeiten:  </label>
+          <br/><br/>
+          <input type="text" id="offenvon" name="offenvon" placeholder="von" value="07:00">
+          <b>-</b>
+          <input type="text" id="offenbis" name="offenbis" placeholder="bis" value="00:00">
+          <br/> <br/><br/><br/>
+          <input class="button buttonGreen" type="submit" value="Update" >
+          <input class="button buttonGrey " type="submit" value="Delete" > 
+          <input class="button buttonRed" type="submit" value="Cancel" > 
+     
+          <br/> <br/>
+     </div>
+     </center>
 </body>
