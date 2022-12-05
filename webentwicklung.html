@@ -7,9 +7,18 @@
     rel="stylesheet"
     href="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.css"
   />
+  <script defer src="map.js"></script>
 </head>
+
 <body>
-  <div class="login-page">
+  <div id="login-error-msg-holder">
+    <p id="login-error-msg">
+      Invalid username
+      <span id="error-msg-second-line">and/or password</span>
+    </p>
+  </div>
+
+  <div hidden class="login-page">
     <div class="form">
       <div class="login">
         <div class="login-header">
@@ -17,146 +26,262 @@
           <h3>Ladestationen für Elektroautos</h3>
         </div>
       </div>
-      <form action="/survey" method="GET">
-        <input type="text" id="username" placeholder="username" required />
-        <input type="password" placeholder="password" required />
-        <input type="submit" value="Absenden" required />
+      <form id="login-form" action="/survey" method="GET">
+        <input
+          type="text"
+          name="username"
+          id="username-field"
+          class="login-form-field"
+          placeholder="username"
+          required
+        />
+
+        <input
+          type="password"
+          name="password"
+          id="password-field"
+          class="login-form-field"
+          placeholder="password"
+          required
+        />
+
+        <input
+          type="button"
+          onclick="demoDisplay2()"
+          id="login-form-submit"
+          type="submit"
+          required
+          value="Absenden"
+        />
 
         <p class="message">Not registered? <a href="#">Create an account</a></p>
       </form>
     </div>
-  </div>
-  <br /><br /><br /><br /><br /><br />
-  <br /><br /><br /><br /><br /><br />
-  <br /><br /><br /><br /><br /><br />
-  <div class="leiste">
-    <a class="ausloggen" href="/html/default.asp">Log out</a>
+    <br /><br /><br /><br /><br /><br />
+    <br /><br /><br /><br /><br /><br />
   </div>
 
-  <p>Herzlich willkommen User!</p>
+  <div class="mainMenü" hidden>
+    <div class="leiste">
+      <a class="ausloggen" onclick="ausloggen()" href="">Log out</a>
+      <a hidden class="add" onclick=" addElement()" href="#hinzufügen">add</a>
+    </div>
 
-  <br /><br />
-  <ul>
-    <li><a href="#standort">Alexanderplatz</a></li>
-    <li><a href="#standort">Potzdammerplatz</a></li>
-    <li><a href="#standort">Brandenburger Tor</a></li>
-    <li><a href="#hiznufügen">add</a></li>
-  </ul>
+    <p>Herzlich willkommen User!</p>
+    <br /><br />
+    <ul class="edit">
+      <li><a href="#standort">Alexanderplatz</a></li>
+      <li><a href="#standort">Potzdammerplatz</a></li>
+      <li><a href="#standort">Brandenburger Tor </a></li>
+      <li>
+        <a href="##hiznufügen" onclick="myFunction()"
+          ><div id="standort1">Add new</div></a
+        >
+      </li>
+    </ul>
 
-  <div id="map"></div>
+    <div id="map"></div>
 
-  <script src="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.js"></script>
+    <script src="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.js"></script>
 
-  <script>
-    // Creating map options
-    var mapOptions = {
-      center: [52.5151, 13.387215],
-      zoom: 15,
-    };
+    <script>
+      // Creating map options
+      var mapOptions = {
+        center: [52.5151, 13.387215],
+        zoom: 15,
+      };
 
-    // Creating a map object
-    var map = new L.map("map", mapOptions);
+      // Creating a map object
+      var map = new L.map("map", mapOptions);
 
-    // Creating a Layer object
-    var layer = new L.TileLayer(
-      "http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-    );
+      // Creating a Layer object
+      var layer = new L.TileLayer(
+        "http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      );
 
-    // Adding layer to the map
-    map.addLayer(layer);
+      // Adding layer to the map
+      map.addLayer(layer);
 
-    let marker = new L.Marker([52.5151, 13.387215]);
-    marker.addTo(map);
+      let marker = new L.Marker([52.5151, 13.387215]);
+      marker.bindPopup("This is Tutorialspoint").openPopup();
+      marker.addTo(map);
 
-    let marker1 = new L.Marker([52.509652, 13.3737554]);
-    marker1.addTo(map);
+      let marker1 = new L.Marker([52.509652, 13.3737554]);
+      marker1.addTo(map);
 
-    let marker2 = new L.Marker([52.5162778, 13.3755154]);
-    marker2.addTo(map);
-  </script>
-  <br /><br /><br /><br /><br /><br />
+      let marker2 = new L.Marker([52.5162778, 13.3755154]);
+      marker2.addTo(map);
+    </script>
+    <br /><br /><br /><br /><br /><br />
+    <br /><br /><br /><br /><br /><br />
+    <br /><br /><br /><br /><br /><br />
+  </div>
 
-    <div class="addWindow, form , form2" > 
-      <form action="/survey" method="GET">
-         <h2>Eingaben über neuen Standort</h2>
-         <br/>
-         <label id="name1" class="labelElements"> Name der Ladestation  </label>
-         <br/><br/>
-         <input type="text" id="name" name="name"  placeholder="Name hier eingeben" required>
-         <br/> <br/>
-         <label class="labelElements"> Adresse  </label>
-         <br/><br/>
-         <input type="text" id="stadt" name="stadt" placeholder="Stadt"required>
-         <br/>
-         <input type="text" id="plz" name="plz" placeholder="PLZ" required>
-         <br/>
-         <input type="text" id="straße" name="straße" placeholder="Straße" required>
-         <br/>
-         <input type="text" id="hausnummer" name="hausnummer" placeholder="Hausnummer" required>
-         <br/> <br/>
-         <label class="labelElements"> Anzahl Ladesäulen:  </label>
-         <br/><br/>
-         <input type="number" id="ladesäulen" name="ladesäulen">
-         <br/><br/>
-         <label class="labelElements"> Ladegeschwindigkeit:  </label>
-         <br/> <br/>
-         <select  name="geschwindigkeit" id="geschwindigkeit" class="select , select-form" >
-            <option value="langsam">langsam</option>
-            <option value="normal" selected="selected">normal </option>
-            <option value="schnell">schnell</option>
-            <option value="sehr schnell">sehr schnell</option>
-          </select>
-         <br/> <br/>
-         <label class="labelElements"> Öffnungszeiten  </label>
-         <br/> <br/>
-         <input type="text" id="offenvon" name="offenvon" placeholder="von">
-         <input type="text" id="offenbis" name="offenbis" placeholder="bis">
-         <br/> <br/><br/> <br/>
-         <input class="button buttonGreen" type="submit" value="Save" required >
-         <input class="button buttonRed" type="button" value="Cancel" required> 
-        </form>
-        </div>
-    <br/>
-     <div class="editWindow, form , form2"> 
-      <form action="/survey" method="GET">
-          <h2>Standort bearbeiten</h2>
-          <br/><br/>
-          <label id="name1" class="labelElements"> Name der Ladestation  </label>
-          <br/><br/>
-          <input type="text" id="name" name="name" value="Mitte Charging Station" required>
-          <br/> <br/>
-          <label class="labelElements"> Neue Adresse  </label>
-          <br/><br/>
-          <input type="text" id="stadt" name="stadt" placeholder="Stadt" value="Berlin"required>
-          <br/>
-          <input type="text" id="plz" name="plz" placeholder="PLZ" value="10115" required>
-          <br/>
-          <input type="text" id="straße" name="straße" placeholder="Straße" value="Chausseestraße" required>
-          <br/>
-          <input type="text" id="hausnummer" name="hausnummer" placeholder="Hausnummer" value="43"required>
-          <br/> <br/>
-          <label class="labelElements"> Anzahl Ladesäulen:  </label>
-          <br/><br/>
-          <input type="number" id="ladesäulen" name="ladesäulen" value="5">
-          <br/><br/>
-          <label class="labelElements"> Ladegeschwindigkeit:  </label>
-          <br/><br/>
-          <select name="geschwindigkeit" id="geschwindigkeit" class="select , select-form">
-             <option value="langsam">langsam</option>
-             <option value="normal" selected="selected">normal </option>
-             <option value="schnell">schnell</option>
-             <option value="sehr schnell">sehr schnell</option>
-           </select>
-          <br/> <br/>
-          <label class="labelElements"> Öffnungszeiten:  </label>
-          <br/><br/>
-          <input type="text" id="offenvon" name="offenvon" placeholder="von" value="07:00">
-          <input type="text" id="offenbis" name="offenbis" placeholder="bis" value="00:00">
-          <br/> <br/><br/><br/>
-          <input class="button buttonGreen" type="submit" value="Update" >
-          <input class="button buttonGrey " type="submit" value="Delete" > 
-          <input class="button buttonRed" type="button" value="Cancel" > 
-        </form>
-          <br/> <br/>
-     </div>
+  <div hidden class="addWindow, form , form2">
+    <form action="/survey" method="GET">
+      <h2>Eingaben über neuen Standort</h2>
+      <br />
+      <label id="name1" class="labelElements"> Name der Ladestation </label>
+      <br /><br />
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Name hier eingeben"
+        required
+      />
+      <br />
+      <br />
+      <label class="labelElements"> Adresse </label>
+      <br /><br />
+      <input type="text" id="stadt" name="stadt" placeholder="Stadt" required />
+      <br />
+      <input type="text" id="plz" name="plz" placeholder="PLZ" required />
+      <br />
+      <input
+        type="text"
+        id="straße"
+        name="straße"
+        placeholder="Straße"
+        required
+      />
+      <br />
+      <input
+        type="text"
+        id="hausnummer"
+        name="hausnummer"
+        placeholder="Hausnummer"
+        required
+      />
+      <br />
+      <br />
+      <label class="labelElements"> Anzahl Ladesäulen: </label>
+      <br /><br />
+      <input type="number" id="ladesäulen" name="ladesäulen" />
+      <br /><br />
+      <label class="labelElements"> Ladegeschwindigkeit: </label>
+      <br />
+      <br />
+      <select
+        name="geschwindigkeit"
+        id="geschwindigkeit"
+        class="select , select-form"
+      >
+        <option value="langsam">langsam</option>
+        <option value="normal" selected="selected">normal</option>
+        <option value="schnell">schnell</option>
+        <option value="sehr schnell">sehr schnell</option>
+      </select>
+      <br />
+      <br />
+      <label class="labelElements"> Öffnungszeiten </label>
+      <br />
+      <br />
+      <input type="text" id="offenvon" name="offenvon" placeholder="von" />
+      <input type="text" id="offenbis" name="offenbis" placeholder="bis" />
+      <br />
+      <br /><br />
+      <br />
+      <input class="button buttonGreen" type="submit" value="Save" required />
+      <input class="button buttonRed" type="button" value="Cancel" required />
+    </form>
+  </div>
+  <br />
+  <div hidden class="editWindow, form , form2">
+    <form action="/survey" method="GET">
+      <h2>Standort bearbeiten</h2>
+      <br /><br />
+      <label id="name1" class="labelElements"> Name der Ladestation </label>
+      <br /><br />
+      <input
+        type="text"
+        id="name"
+        name="name"
+        value="Mitte Charging Station"
+        required
+      />
+      <br />
+      <br />
+      <label class="labelElements"> Neue Adresse </label>
+      <br /><br />
+      <input
+        type="text"
+        id="stadt"
+        name="stadt"
+        placeholder="Stadt"
+        value="Berlin"
+        required
+      />
+      <br />
+      <input
+        type="text"
+        id="plz"
+        name="plz"
+        placeholder="PLZ"
+        value="10115"
+        required
+      />
+      <br />
+      <input
+        type="text"
+        id="straße"
+        name="straße"
+        placeholder="Straße"
+        value="Chausseestraße"
+        required
+      />
+      <br />
+      <input
+        type="text"
+        id="hausnummer"
+        name="hausnummer"
+        placeholder="Hausnummer"
+        value="43"
+        required
+      />
+      <br />
+      <br />
+      <label class="labelElements"> Anzahl Ladesäulen: </label>
+      <br /><br />
+      <input type="number" id="ladesäulen" name="ladesäulen" value="5" />
+      <br /><br />
+      <label class="labelElements"> Ladegeschwindigkeit: </label>
+      <br /><br />
+      <select
+        name="geschwindigkeit"
+        id="geschwindigkeit"
+        class="select , select-form"
+      >
+        <option value="langsam">langsam</option>
+        <option value="normal" selected="selected">normal</option>
+        <option value="schnell">schnell</option>
+        <option value="sehr schnell">sehr schnell</option>
+      </select>
+      <br />
+      <br />
+      <label class="labelElements"> Öffnungszeiten: </label>
+      <br /><br />
+      <input
+        type="text"
+        id="offenvon"
+        name="offenvon"
+        placeholder="von"
+        value="07:00"
+      />
+      <input
+        type="text"
+        id="offenbis"
+        name="offenbis"
+        placeholder="bis"
+        value="00:00"
+      />
+      <br />
+      <br /><br /><br />
+      <input class="button buttonGreen" type="submit" value="Update" />
+      <input class="button buttonGrey" type="submit" value="Delete" />
+      <input class="button buttonRed" type="button" value="Cancel" />
+    </form>
+    <br />
+    <br />
+  </div>
 </body>
