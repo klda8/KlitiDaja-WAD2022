@@ -16,7 +16,9 @@ function myFunction() {
 }
 // Sichtbarkeit von add 
 function addElement() {
+    document.getElementsByClassName("mainMenü")[0].hidden = true;
     document.getElementsByClassName("addWindow, form , form2")[0].hidden = false;
+    
 }
 
  

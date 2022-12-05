@@ -8,6 +8,7 @@
     href="http://cdn.leafletjs.com/leaflet-0.7.3/leaflet.css"
   />
   <script defer src="map.js"></script>
+  <script defer src="addlocation.js"></script>
 </head>
 
 <body>
@@ -182,7 +183,7 @@
       <br />
       <br /><br />
       <br />
-      <input class="button buttonGreen" type="submit" value="Save" required />
+      <input class="button buttonRed" type="button" onclick="onSaveClick()" id="SaveNewLcation" type="submit"  value="Save" required />
       <input class="button buttonRed" type="button" value="Cancel" required />
     </form>
   </div>
@@ -215,7 +216,7 @@
       <br />
       <input
         type="text"
-        id="plz"
+        id="postleitzahl"
         name="plz"
         placeholder="PLZ"
         value="10115"
