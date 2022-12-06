@@ -4,11 +4,33 @@ const loginErrorMsg = document.getElementById("login-error-msg");
 
 document.getElementsByClassName("login-page")[0].hidden = false;
 
-function myFunction() {
-    marker.bindPopup('This is Tutorialspoint').openPopup();
-    var latLngs = [ marker.getLatLng() ];
-    var markerBounds = L.latLngBounds(latLngs);
-    map.fitBounds(markerBounds);
+function standort() {
+    document.getElementById("popupForm").style.display = "block";
+    var neu = "Gruner Straße 20 10179 Berlin";
+    document.getElementById('demo123')
+        .innerHTML = neu;
+  }
+  function standort2() {
+    document.getElementById("popupForm").style.display = "block";
+    var neu = "Jüdenstrasse.1 10178 Berlin";
+    document.getElementById('demo123')
+        .innerHTML = neu;
+  }
+  function standort3() {
+    document.getElementById("popupForm").style.display = "block";
+    var neu = "Alexanderstr.9 10178 Berlin";
+    document.getElementById('demo123')
+        .innerHTML = neu;
+  }
+
+function standort4() {
+    document.getElementById("popupForm").style.display = "block";
+    var neu = "Alexanderstr.4 10178 Berlin";
+    document.getElementById('demo123')
+        .innerHTML = neu;
+  }
+  function closeForm() {
+    document.getElementById("popupForm").style.display = "none";
   }
 
   function ausloggen() {
@@ -21,6 +43,10 @@ function addElement() {
     
 }
 
+function updateForm() {
+    document.getElementsByClassName(" editWindow, form , form2")[0].hidden = false;
+}
+
  
  
   
@@ -31,13 +57,14 @@ loginButton.addEventListener("click", (e) => {
 
     
 
-     if (username === "user" && password === "user") {
+ if (username === "admina" && password === "password") {
     alert("You have successfully logged in.");
  
      document.getElementsByClassName("login-page")[0].hidden = true;
       
      document.getElementsByClassName("add")[0].hidden = false;
       document.getElementsByClassName("mainMenü")[0].hidden = false;
+      document.getElementsByClassName("btn")[0].hidden = false;
      // $('#mydiv'). load(document. URL + ' #mydiv');
      setTimeout(function () {  // damit die mapp vollständigt lädt
         window.dispatchEvent(new Event('resize'));
@@ -47,7 +74,7 @@ loginButton.addEventListener("click", (e) => {
      
     }
 
-    else if (username === "use" && password === "user"){
+     else if (username === "guest" && password === "password"){
         document.getElementsByClassName("login-page")[0].hidden = true;
         document.getElementsByClassName("mainMenü")[0].hidden = false;
         setTimeout(function () {  // damit die mapp vollständigt lädt
