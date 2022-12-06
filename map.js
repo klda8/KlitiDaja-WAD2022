@@ -44,12 +44,19 @@ function addElement() {
 }
 
 function updateForm() {
-    document.getElementsByClassName(" editWindow, form , form2")[0].hidden = false;
+    document.getElementById("popupForm").style.display = "none";
+    document.getElementsByClassName("mainMenü")[0].hidden = true;
+    document.getElementsByClassName("editWindow, form , form2")[0].hidden = false;
 }
 
 function addCancel(){
     document.getElementsByClassName("mainMenü")[0].hidden = false;
     document.getElementsByClassName("addWindow, form , form2")[0].hidden = true;
+}
+
+function updateCancel(){
+    document.getElementsByClassName("mainMenü")[0].hidden = false;
+    document.getElementsByClassName("editWindow, form , form2")[0].hidden = true;
 }
  
  
