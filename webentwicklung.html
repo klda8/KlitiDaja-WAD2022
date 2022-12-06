@@ -71,12 +71,11 @@
     <p>Herzlich willkommen User!</p>
     <br /><br />
     <ul class="edit">
-      <li><a href="#standort">Alexanderplatz</a></li>
-      <li><a href="#standort">Potzdammerplatz</a></li>
-      <li><a href="#standort">Brandenburger Tor </a></li>
-      <li>
-        <a href="##hiznufügen" onclick="myFunction()"
-          ><div id="standort1">Add new</div></a
+      <li><a href="#standort" onclick="standort()">Grünerstr.20</a></li>
+      <li><a href="#standort" onclick="standort2()">Jüdenstr.1</a></li>
+      <li><a href="#standort" onclick="standort3()">Alexanderstr.9 </a></li>
+      <li> <a href="##hiznufügen" onclick="standort4()"
+          ><div id="standort1">Alexanderstr.4</div></a
         >
       </li>
     </ul>
@@ -103,19 +102,40 @@
       // Adding layer to the map
       map.addLayer(layer);
 
-      let marker = new L.Marker([52.5151, 13.387215]);
-      marker.bindPopup("This is Tutorialspoint").openPopup();
+      let marker = new L.Marker([52.5199025999999, 13.4147947999999]);
+      marker.bindPopup("Gruner Straße 20 10179 Berlin").openPopup();
+
       marker.addTo(map);
 
-      let marker1 = new L.Marker([52.509652, 13.3737554]);
+      let marker1 = new L.Marker([52.5188, 13.409133]);
+      marker1.bindPopup("Jüdenstrasse.1 10178 Berlin").openPopup();
       marker1.addTo(map);
 
-      let marker2 = new L.Marker([52.5162778, 13.3755154]);
+      let marker2 = new L.Marker([52.521882, 13.416022]);
+      marker2.bindPopup("Alexanderstr.9 10178 Berlin").openPopup();
       marker2.addTo(map);
+
+      let marker3 = new L.Marker([52.522747, 13.413833]);
+      marker3.bindPopup("Alexanderstr. 4 10178 Berlin").openPopup();
+      marker3.addTo(map);
     </script>
-    <br /><br /><br /><br /><br /><br />
-    <br /><br /><br /><br /><br /><br />
-    <br /><br /><br /><br /><br /><br />
+    
+     <div class="loginPopup">
+      <div class="formPopup" id="popupForm">
+        <form action="/action_page.php" class="formContainer">
+          <pre id="demo123"></pre>
+
+          <button hidden type="button" class="btn" onclick="updateForm()">
+            Update/delete
+          </button>
+
+          <button type="button" class="btn cancel" onclick="closeForm()">
+            Close
+          </button>
+        </form>
+      </div>
+    </div>
+   <br /><br /><br /><br /><br /><br />
   </div>
 
   <div hidden class="addWindow, form , form2">
