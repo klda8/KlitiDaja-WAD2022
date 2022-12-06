@@ -47,6 +47,10 @@ function updateForm() {
     document.getElementsByClassName(" editWindow, form , form2")[0].hidden = false;
 }
 
+function addCancel(){
+    document.getElementsByClassName("mainMenü")[0].hidden = false;
+    document.getElementsByClassName("addWindow, form , form2")[0].hidden = true;
+}
  
  
   
