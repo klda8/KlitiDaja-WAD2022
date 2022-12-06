@@ -9,18 +9,27 @@ function standort() {
     var neu = "Gruner Straße 20 10179 Berlin";
     document.getElementById('demo123')
         .innerHTML = neu;
+     var latLngs = [ marker.getLatLng() ];
+  var markerBounds = L.latLngBounds(latLngs);
+  map.fitBounds(markerBounds);
   }
   function standort2() {
     document.getElementById("popupForm").style.display = "block";
     var neu = "Jüdenstrasse.1 10178 Berlin";
     document.getElementById('demo123')
         .innerHTML = neu;
+      var latLngs = [ marker1.getLatLng() ];
+  var markerBounds = L.latLngBounds(latLngs);
+  map.fitBounds(markerBounds);
   }
   function standort3() {
     document.getElementById("popupForm").style.display = "block";
     var neu = "Alexanderstr.9 10178 Berlin";
     document.getElementById('demo123')
         .innerHTML = neu;
+      var latLngs = [ marker2.getLatLng() ];
+  var markerBounds = L.latLngBounds(latLngs);
+  map.fitBounds(markerBounds);
   }
 
 function standort4() {
@@ -28,6 +37,9 @@ function standort4() {
     var neu = "Alexanderstr.4 10178 Berlin";
     document.getElementById('demo123')
         .innerHTML = neu;
+    var latLngs = [ marker3.getLatLng() ];
+  var markerBounds = L.latLngBounds(latLngs);
+  map.fitBounds(markerBounds);
   }
   function closeForm() {
     document.getElementById("popupForm").style.display = "none";
