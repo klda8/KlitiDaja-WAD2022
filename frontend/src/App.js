@@ -1,12 +1,25 @@
 import {BrowserRouter , Routes, Route} from 'react-router-dom'
+import React, { useState, useRef } from 'react';
+
+//pages and components
 import Home from './pages/Home';
-import Navbar from './components/Navbar';
+import Header from './components/Header';
 
 function App() {
+
+  {/*
+  const [center, setCenter] = useState({
+      lat: 52.520008,
+      lng: 13.404954
+  });
+  const ZOOM_LEVEL = 10;
+  const mapRef = useRef();
+  */}
+
   return (
     <div className="App">
       <BrowserRouter>
-      <Navbar/>
+      <Header/>
       <div className='pages'>
       <Routes>
         <Route
