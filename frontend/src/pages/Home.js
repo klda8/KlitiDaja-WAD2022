@@ -1,32 +1,40 @@
 import { useEffect, useState } from "react";
-
+import Header from '../components/Header';
 // components
 import MyMap from '../components/MyMap';
 import LocationDetails from '../components/LocationDetails';
 
 const Home = () => {
-    const [locations , setLocations] = useState(null)
+    const [locations, setLocations] = useState(null)
 
     useEffect(() => {
         const fetchLocations = async () => {
             const response = await fetch('/api/susLocs')
             const json = await response.json()
 
-            if(response.ok) {
+            if (response.ok) {
                 setLocations(json)
             }
         }
         fetchLocations()
-    } , [])
+    }, [])
 
-    return(
+
+    return (
         <div className="home">
+            <div>
+                <Header />
+            </div>
             <div className="locations">
                 {locations && locations.map((location) => (
-                    <LocationDetails key={location._id} location={location}/>
+                    <LocationDetails key={location._id} location={location} />
                 ))}
             </div>
-            <MyMap/>
+            <div className="map-component">
+                <MyMap />
+            </div>
+            
+
         </div>
     )
 

@@ -32,8 +32,93 @@ header a {
   padding: 20px;
   margin: 0 auto;
 }
+.location-details{
+  background: #fff;
+  border-radius: 4px;
+  width: 70%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  margin-right: 10px;
+  margin-left: 10px;
+  padding: 20px;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0,0.05);
+}
+.location-details h4{
+  margin: 0 0 10px 0;
+  font-size: 1.2em;
+  color: var(--primary);
+}
+.location-details p{
+  margin: 0;
+  font-size: 0.9em;
+  color: #555;
+}
 .leaflet-container{
-  left: 50%;
-  height: 600px;
+  margin-right: 100px;
+  height: 550px;
+  width: 100%;
+}
+.locations{
+  position: absolute;
+  margin: 30px;
+  left: 0px;
   width: 50%;
+}
+.map-component{
+  margin-top: 30px;
+  margin-bottom: 40px;
+  margin-right: 50px;
+  margin-left: 10px;
+  position: absolute;
+  right: 0px;
+  width: 50%;
+}
+
+label, input {
+  display: block;
+}
+input {
+  padding: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  width: 30%;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+form button {
+  background: var(--primary);
+  border: 0;
+  color: #fff;
+  padding: 10px;
+  font-family: "Poppins";
+  border-radius: 4px;
+  cursor: pointer;
+}
+div.error {
+  padding: 10px;
+  background: #ffefef;
+  border: 1px solid var(--error);
+  color: var(--error);
+  border-radius: 4px;
+  margin: 20px 0;
+}
+input.error {
+  border: 1px solid var(--error);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+nav a {
+  margin-left: 50px;
+}
+
+form.login {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 4px;
 }

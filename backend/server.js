@@ -2,6 +2,7 @@ require('dotenv').config()
 const express = require('express')
 const mongoose = require('mongoose')
 const susLocsRoutes = require('./routes/susLocs')
+const userRoutes = require('./routes/user')
 
 const app = express()
 
@@ -15,6 +16,7 @@ app.use((req, res, next) => {
 
 // routes
 app.use('/api/susLocs' , susLocsRoutes)
+app.use('/api/user' , userRoutes)
 
 // connect to DB
 mongoose.connect(process.env.MONGO_URI)
