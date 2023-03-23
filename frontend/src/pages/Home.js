@@ -1,11 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Header from '../components/Header';
+
+import { useLocationContext } from "../hooks/useLocationContext";
+
+
 // components
 import MyMap from '../components/MyMap';
 import LocationDetails from '../components/LocationDetails';
 
 const Home = () => {
-    const [locations, setLocations] = useState(null)
+    //const [locations, setLocations] = useState(null)
+    const { locations, dispatch } = useLocationContext()
 
     useEffect(() => {
         const fetchLocations = async () => {
@@ -13,7 +18,8 @@ const Home = () => {
             const json = await response.json()
 
             if (response.ok) {
-                setLocations(json)
+                //setLocations(json)
+                dispatch({ type: 'SET_LOCATIONS', payload: json })
             }
         }
         fetchLocations()
@@ -33,7 +39,7 @@ const Home = () => {
             <div className="map-component">
                 <MyMap />
             </div>
-            
+
 
         </div>
     )

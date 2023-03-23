@@ -12,7 +12,7 @@ const LocationForm = () => {
     const handleSubmit = async (e) => {
         e.preventDefault()
 
-        const location = {name, street, houseNr, PLZ, city}
+        const location = { name, street, houseNr, PLZ, city }
 
         const response = await fetch('/api/susLocs', {
             method: 'UPDATE',
@@ -23,10 +23,10 @@ const LocationForm = () => {
         })
         const json = await response.json()
 
-        if(!response.ok) {
+        if (!response.ok) {
             setError(json.error)
         }
-        if(response.ok) {
+        if (response.ok) {
             setName('')
             setStreet('')
             setHouseNr('')
@@ -37,7 +37,7 @@ const LocationForm = () => {
         }
     }
 
-    return(
+    return (
         <form classname="add" onSubmit={handleSubmit}>
 
             <h3>Update Location</h3>
@@ -91,7 +91,7 @@ const LocationForm = () => {
             </button>
 
         </form>
-        
+
     )
 }
 

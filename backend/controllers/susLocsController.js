@@ -30,14 +30,14 @@ const getLocation = async (req, res) => {
 
 //creta e new susLoc
 const createLoc = async (req, res) => {
-    const { name, street, houseNr, PLZ, city} = req.body
+    const { name, street, houseNr, PLZ, city } = req.body
 
     const response = await axios.get('https://nominatim.openstreetmap.org/search?format=json&limit=3&q=' + street + " " + houseNr + "," + PLZ + " " + city);
     const { lat, lon } = response.data[0];
-    
+
     try {
-        const location = await Location.create({ name, street, houseNr, PLZ, city, latitude:lat, longitude:lon}) //, latitude, longitude
-        res.status(200).json({location})//name, street, houseNr, PLZ, city
+        const location = await Location.create({ name, street, houseNr, PLZ, city, latitude: lat, longitude: lon }) //, latitude, longitude
+        res.status(200).json({ location })//name, street, houseNr, PLZ, city
     } catch (error) {
         res.status(400).json({ error: error.message })
     }

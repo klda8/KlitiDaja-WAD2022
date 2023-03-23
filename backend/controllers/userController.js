@@ -4,29 +4,29 @@ const jwt = require('jsonwebtoken')
 
 
 const createToken = (_id) => {
-   return jwt.sign({_id}, 'klitidaja')
+    return jwt.sign({ _id }, 'klitidaja')
 }
 
 // login user
 const loginUser = async (req, res) => {
 
-    const {username , password} = req.body
+    const { username, password } = req.body
 
-    if(!username || !password){
+    if (!username || !password) {
         throw Error('Fields must be filled!')
     }
 
     try {
-        const userExists = User.findOne({username, password})
+        const userExists = User.findOne({ username, password })
 
-        if(!userExists) {
+        if (!userExists) {
             throw Error('Incorrect username or password')
         }
 
         const usernameMatch = username === userExists.username
         const passwordMatch = password === userExists.password
 
-        if(!usernameMatch || !passwordMatch) {
+        if (!usernameMatch || !passwordMatch) {
             throw Error('Incorrect username or password')
         }
 
@@ -35,7 +35,7 @@ const loginUser = async (req, res) => {
 
         const token = createToken(user._id)
 
-        res.status(200).json({user, token})
+        res.status(200).json({ user, token })
     } catch (error) {
         res.status(400).json({ error: error.message })
     }
@@ -63,4 +63,4 @@ const deleteUser = async (req, res) => {
 }
 
 
-module.exports = {loginUser , getUsers, deleteUser}
+module.exports = { loginUser, getUsers, deleteUser }

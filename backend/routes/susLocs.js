@@ -5,26 +5,25 @@ const {
     getLocation,
     deleteLoc,
     updateLocation
-} = require( '../controllers/susLocsController')
+} = require('../controllers/susLocsController')
 
 const router = express.Router()
 
 
 // GET all Locs
-router.get('/' , getLocations)
+router.get('/', getLocations)
 
 // GET one loc
-router.get('/:id' , getLocation)
+router.get('/:id', getLocation)
 
 // POST new loc
-router.post('/' , createLoc)
+router.post('/', createLoc)
 
 // DELETE a loc
-router.delete('/:id' ,deleteLoc)
-
+router.delete('/:id', deleteLoc)
 
 // UPDATE a loc
-router.patch('/:id' , updateLocation)
+router.patch('/:id', updateLocation)
 
 
 module.exports = router

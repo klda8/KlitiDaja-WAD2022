@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import HeaderGuest from '../components/HeaderGuest';
 // components
 import MyMap from '../components/MyMap';
-import LocationDetails from '../components/LocationDetails';
+import LocationDetailsG from '../components/LocationDetailsG';
 
 const Home = () => {
     const [locations, setLocations] = useState(null)
@@ -23,17 +23,17 @@ const Home = () => {
     return (
         <div className="home">
             <div>
-                <HeaderGuest/>
+                <HeaderGuest />
             </div>
             <div className="locations">
                 {locations && locations.map((location) => (
-                    <LocationDetails key={location._id} location={location} />
+                    <LocationDetailsG key={location._id} location={location} />
                 ))}
             </div>
             <div className="map-component">
                 <MyMap />
             </div>
-            
+
 
         </div>
     )

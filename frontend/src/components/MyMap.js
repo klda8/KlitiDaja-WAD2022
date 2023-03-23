@@ -20,16 +20,15 @@ const myIcon = L.icon({
 function MyMap() {
 
   const [center, setCenter] = useState({
-    lat: 52.520008,
-    lng: 13.404954
+    lat: 52.513020,
+    lng: 13.440830
   });
-  const ZOOM_LEVEL = 10;
+  const ZOOM_LEVEL = 12;
   const mapRef = useRef();
   const position = [52.523260, 13.476310]
 
-  //------------------------------------------------------------
 
-  const [locations, setLocations] = useState(null) //war useState(null)
+  const [locations, setLocations] = useState(null)
 
   useEffect(() => {
     const fetchLocations = async () => {
@@ -43,7 +42,6 @@ function MyMap() {
     fetchLocations()
   }, [])
 
-  //------------------------------------------------------------
 
   return (
     <div className="App">
@@ -55,7 +53,7 @@ function MyMap() {
         {locations && locations.map((location) => (
           <Marker position={[location.latitude, location.longitude]} icon={myIcon}>
             <Popup>
-              <strong>Address: </strong>{location.street + " " + location.houseNr + " " + location.PLZ + " " + location.city} 
+              <strong>Address: </strong>{location.street + " " + location.houseNr + " " + location.PLZ + " " + location.city}
             </Popup>
           </Marker>
         ))}

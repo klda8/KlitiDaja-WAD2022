@@ -6,37 +6,37 @@ import { Link, useNavigate } from "react-router-dom"
 const Login = () => {
 
     const history = useNavigate();
-    
+
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        try{
-            await axios.post("http://localhost:3000/api/user" , {
+        try {
+            await axios.post("http://localhost:3000/api/user", {
                 username, password
             })
-            .then(res=>{
-                if(res.data=="exist"){
-                    if(username === "admina"){
-                        history("/")
+                .then(res => {
+                    if (res.data == "exist") {
+                        if (username === "admina") {
+                            history("/")
+                        }
+                        else if (username === "guest") {
+                            history("/g")
+                        }
                     }
-                    else if(username === "guest"){
-                        history("/g")
+                    else if (res.data == "notexist") {
+                        alert("User does not exist")
                     }
-                }
-                else if(res.data=="notexist"){
-                    alert("User does not exist")
-                }
-            })
-            .catch(e=>{
-                alert("Wrong Login Data!")
-                console.log(e);
-            })
-            
+                })
+                .catch(e => {
+                    alert("Wrong Login Data!")
+                    console.log(e);
+                })
+
         }
-        catch(e){
+        catch (e) {
             console.log(e)
         }
 
@@ -80,4 +80,4 @@ const Login = () => {
 
 export default Login
 
-{/* <Link to="/">Log in</Link> */}
+{/* <Link to="/">Log in</Link> */ }
